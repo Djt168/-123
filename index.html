@@ -3,688 +3,1004 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>创思科技 - 创新科技解决方案</title>
+    <title>董建涛 - 传奇人生</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
         }
-
+        
         :root {
-            --primary-color: #2563eb;
-            --secondary-color: #3b82f6;
-            --accent-color: #8b5cf6;
-            --dark-color: #1e293b;
-            --light-color: #f8fafc;
-            --gray-color: #64748b;
-            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            --transition: all 0.3s ease;
+            --primary-color: #1a1a2e;
+            --secondary-color: #ff6b35;
+            --accent-color: #00c9ff;
+            --gold-color: #ffd700;
+            --light-color: #f8f9fa;
+            --dark-color: #121212;
+            --text-color: #333;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --glow: 0 0 20px rgba(255, 107, 53, 0.5);
         }
-
+        
         body {
             line-height: 1.6;
-            color: var(--dark-color);
-            background-color: #ffffff;
+            color: var(--text-color);
+            background-color: #0a0a0a;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
         }
-
+        
         .container {
-            width: 100%;
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 20px;
         }
-
-        /* 导航栏样式 */
+        
+        /* 头部样式 - 更炫酷 */
         header {
-            background-color: white;
-            box-shadow: var(--shadow);
+            background: linear-gradient(to right, var(--primary-color), #16213e);
+            color: white;
+            padding: 20px 0;
             position: fixed;
             width: 100%;
             top: 0;
             z-index: 1000;
+            box-shadow: var(--shadow);
+            border-bottom: 3px solid var(--secondary-color);
         }
-
-        .navbar {
+        
+        .header-container {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px 0;
         }
-
+        
         .logo {
-            font-size: 28px;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5rem;
             font-weight: 700;
-            color: var(--primary-color);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, var(--secondary-color), var(--gold-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(255, 107, 53, 0.5);
         }
-
-        .logo i {
-            margin-right: 8px;
+        
+        .logo span {
             color: var(--accent-color);
+            text-shadow: 0 0 10px rgba(0, 201, 255, 0.7);
         }
-
-        .nav-links {
+        
+        nav ul {
             display: flex;
             list-style: none;
         }
-
-        .nav-links li {
+        
+        nav ul li {
             margin-left: 30px;
+            position: relative;
         }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--dark-color);
-            font-weight: 600;
-            font-size: 16px;
-            transition: var(--transition);
-        }
-
-        .nav-links a:hover {
-            color: var(--primary-color);
-        }
-
-        .cta-button {
-            background-color: var(--primary-color);
+        
+        nav ul li a {
             color: white;
-            padding: 10px 24px;
-            border-radius: 5px;
             text-decoration: none;
             font-weight: 600;
-            transition: var(--transition);
+            transition: all 0.3s;
+            position: relative;
+            font-size: 1.1rem;
+            padding: 5px 0;
         }
-
-        .cta-button:hover {
-            background-color: var(--secondary-color);
-            transform: translateY(-2px);
+        
+        nav ul li a:hover {
+            color: var(--secondary-color);
+            text-shadow: 0 0 10px var(--secondary-color);
         }
-
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+            left: 0;
+            bottom: -5px;
+            transition: width 0.4s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
         .mobile-menu-btn {
             display: none;
-            background: none;
-            border: none;
-            font-size: 24px;
-            color: var(--dark-color);
+            font-size: 1.8rem;
             cursor: pointer;
+            color: var(--secondary-color);
         }
-
-        /* 英雄区域样式 */
-        .hero {
-            padding: 160px 0 100px;
-            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-            overflow: hidden;
+        
+        /* 主要区域样式 */
+        main {
+            margin-top: 80px;
         }
-
-        .hero-content {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .hero-text {
-            flex: 1;
-            padding-right: 40px;
-        }
-
-        .hero-image {
-            flex: 1;
-            text-align: center;
-        }
-
-        .hero h1 {
-            font-size: 48px;
-            line-height: 1.2;
-            margin-bottom: 20px;
-            color: var(--dark-color);
-        }
-
-        .hero h1 span {
-            color: var(--primary-color);
-        }
-
-        .hero p {
-            font-size: 18px;
-            color: var(--gray-color);
-            margin-bottom: 30px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 15px;
-        }
-
-        .btn-secondary {
-            background-color: white;
-            color: var(--primary-color);
-            border: 2px solid var(--primary-color);
-            padding: 10px 24px;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: var(--transition);
-        }
-
-        .btn-secondary:hover {
-            background-color: #f0f9ff;
-        }
-
-        .hero-image img {
-            max-width: 100%;
-            border-radius: 10px;
-            box-shadow: var(--shadow);
-        }
-
-        /* 服务区域样式 */
-        .services {
+        
+        section {
             padding: 100px 0;
-            background-color: white;
+            position: relative;
         }
-
+        
         .section-title {
             text-align: center;
-            margin-bottom: 60px;
+            margin-bottom: 70px;
+            position: relative;
         }
-
+        
         .section-title h2 {
-            font-size: 36px;
-            margin-bottom: 15px;
-            color: var(--dark-color);
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3.5rem;
+            color: white;
+            display: inline-block;
+            padding-bottom: 15px;
+            letter-spacing: 3px;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
         }
-
-        .section-title p {
-            color: var(--gray-color);
-            max-width: 600px;
-            margin: 0 auto;
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px;
         }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .service-card {
-            background-color: white;
-            border-radius: 10px;
-            padding: 40px 30px;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
+        
+        /* 首页区域 - 史诗级开场 */
+        #home {
+            background: linear-gradient(rgba(10, 10, 10, 0.9), rgba(26, 26, 46, 0.9)), 
+                        url('https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 200px 0 150px;
             text-align: center;
+            position: relative;
+            overflow: hidden;
         }
-
-        .service-card:hover {
-            transform: translateY(-10px);
+        
+        #home::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 30%, rgba(0,0,0,0.8) 70%);
+            z-index: 1;
         }
-
-        .service-icon {
-            background-color: #e0f2fe;
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
+        
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-content h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 5rem;
+            margin-bottom: 30px;
+            letter-spacing: 4px;
+            background: linear-gradient(45deg, #ff6b35, #ffd700, #00c9ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(255, 107, 53, 0.5);
+            animation: glow 3s infinite alternate;
+        }
+        
+        @keyframes glow {
+            0% { text-shadow: 0 0 20px rgba(255, 107, 53, 0.7); }
+            100% { text-shadow: 0 0 30px rgba(0, 201, 255, 0.7), 0 0 40px rgba(0, 201, 255, 0.5); }
+        }
+        
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+        
+        .highlight {
+            color: var(--secondary-color);
+            font-weight: 700;
+            text-shadow: 0 0 10px var(--secondary-color);
+        }
+        
+        .legend-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b35, #ff8e53);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin: 0 10px 20px;
+            box-shadow: var(--glow);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--secondary-color), #ff8e53);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.4s;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 107, 53, 0.4);
+            background: linear-gradient(45deg, #ff8e53, var(--secondary-color));
+        }
+        
+        .btn:active {
+            transform: translateY(-2px);
+        }
+        
+        /* 关于区域 - 传奇故事 */
+        #about {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+        }
+        
+        .about-content {
             display: flex;
             align-items: center;
-            justify-content: center;
-            margin: 0 auto 25px;
-            color: var(--primary-color);
-            font-size: 32px;
+            gap: 60px;
         }
-
-        .service-card h3 {
-            font-size: 22px;
-            margin-bottom: 15px;
+        
+        .about-img {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow), 0 0 30px rgba(0, 201, 255, 0.3);
+            border: 5px solid var(--secondary-color);
+            position: relative;
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: transform 0.5s;
         }
-
-        .service-card p {
-            color: var(--gray-color);
+        
+        .about-img:hover {
+            transform: perspective(1000px) rotateY(0deg);
         }
-
-        /* 团队区域样式 */
-        .team {
-            padding: 100px 0;
-            background-color: #f8fafc;
+        
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.7s;
         }
-
-        .team-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
+        
+        .about-img:hover img {
+            transform: scale(1.1);
         }
-
-        .team-member {
-            background-color: white;
+        
+        .about-img::after {
+            content: '传奇本人';
+            position: absolute;
+            top: 20px;
+            right: -15px;
+            background: var(--secondary-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-weight: 700;
+            transform: rotate(15deg);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 2;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h3 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            color: var(--gold-color);
+            font-family: 'Bebas Neue', cursive;
+            letter-spacing: 2px;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+        
+        .achievements {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .achievement-tag {
+            background: linear-gradient(45deg, rgba(255, 107, 53, 0.2), rgba(0, 201, 255, 0.2));
+            border: 2px solid var(--secondary-color);
+            padding: 12px 20px;
             border-radius: 10px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .achievement-tag:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+            background: linear-gradient(45deg, rgba(255, 107, 53, 0.3), rgba(0, 201, 255, 0.3));
+        }
+        
+        /* 项目区域 - 史诗级项目 */
+        #projects {
+            background: linear-gradient(rgba(10, 10, 10, 0.95), rgba(10, 10, 10, 0.95)), 
+                        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2072&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .project-card {
+            background: linear-gradient(145deg, rgba(26, 26, 46, 0.9), rgba(22, 33, 62, 0.9));
+            border-radius: 20px;
             overflow: hidden;
             box-shadow: var(--shadow);
-            transition: var(--transition);
+            transition: all 0.5s;
+            border: 2px solid transparent;
+            position: relative;
         }
-
-        .team-member:hover {
-            transform: translateY(-5px);
+        
+        .project-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 107, 53, 0.3);
+            border: 2px solid var(--secondary-color);
         }
-
-        .member-img {
+        
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+            z-index: 1;
+        }
+        
+        .project-img {
             height: 250px;
             overflow: hidden;
+            position: relative;
         }
-
-        .member-img img {
+        
+        .project-img img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: var(--transition);
+            transition: transform 0.7s;
         }
-
-        .team-member:hover .member-img img {
-            transform: scale(1.05);
+        
+        .project-card:hover .project-img img {
+            transform: scale(1.2);
         }
-
-        .member-info {
-            padding: 25px;
-            text-align: center;
-        }
-
-        .member-info h3 {
-            font-size: 20px;
-            margin-bottom: 5px;
-        }
-
-        .member-info p {
-            color: var(--gray-color);
-            font-size: 14px;
-        }
-
-        /* 页脚样式 */
-        footer {
-            background-color: var(--dark-color);
-            color: white;
-            padding: 80px 0 30px;
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 40px;
-            margin-bottom: 50px;
-        }
-
-        .footer-column h3 {
-            font-size: 20px;
-            margin-bottom: 25px;
+        
+        .project-info {
+            padding: 30px;
             position: relative;
-            padding-bottom: 10px;
         }
-
-        .footer-column h3::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            width: 40px;
-            height: 3px;
-            background-color: var(--primary-color);
+        
+        .project-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--gold-color);
+            font-family: 'Bebas Neue', cursive;
+            letter-spacing: 1px;
         }
-
-        .footer-links {
-            list-style: none;
+        
+        .project-partner {
+            display: inline-block;
+            background: rgba(0, 201, 255, 0.2);
+            color: var(--accent-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            border: 1px solid var(--accent-color);
         }
-
-        .footer-links li {
-            margin-bottom: 12px;
-        }
-
-        .footer-links a {
-            color: #cbd5e1;
-            text-decoration: none;
-            transition: var(--transition);
-        }
-
-        .footer-links a:hover {
+        
+        /* 联系区域 */
+        #contact {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
             color: white;
-            padding-left: 5px;
         }
-
-        .social-icons {
+        
+        .contact-content {
             display: flex;
-            gap: 15px;
-            margin-top: 20px;
+            gap: 60px;
         }
-
-        .social-icons a {
-            display: inline-flex;
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-info h3 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--gold-color);
+            font-family: 'Bebas Neue', cursive;
+            letter-spacing: 2px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            transition: all 0.3s;
+            border-left: 5px solid var(--secondary-color);
+        }
+        
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(10px);
+        }
+        
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--secondary-color), #ff8e53);
+            color: white;
+            border-radius: 50%;
+            display: flex;
             align-items: center;
             justify-content: center;
-            width: 40px;
-            height: 40px;
-            background-color: rgba(255, 255, 255, 0.1);
+            font-size: 1.5rem;
+            margin-right: 20px;
+            box-shadow: var(--glow);
+        }
+        
+        .contact-form {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .contact-form h3 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--gold-color);
+            font-family: 'Bebas Neue', cursive;
+            letter-spacing: 1px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 15px rgba(255, 107, 53, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        textarea.form-control {
+            min-height: 180px;
+            resize: vertical;
+        }
+        
+        /* 页脚样式 */
+        footer {
+            background: #0a0a0a;
+            color: white;
+            padding: 60px 0 30px;
+            text-align: center;
+            border-top: 3px solid var(--secondary-color);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--secondary-color), #ff8e53);
             border-radius: 50%;
             color: white;
             text-decoration: none;
-            transition: var(--transition);
+            font-size: 1.5rem;
+            transition: all 0.4s;
+            box-shadow: var(--shadow);
         }
-
-        .social-icons a:hover {
-            background-color: var(--primary-color);
-            transform: translateY(-3px);
+        
+        .social-links a:hover {
+            transform: translateY(-10px) rotate(10deg);
+            box-shadow: 0 15px 30px rgba(255, 107, 53, 0.4);
+            background: linear-gradient(45deg, #ff8e53, var(--secondary-color));
         }
-
+        
         .copyright {
-            text-align: center;
             padding-top: 30px;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
-            color: #cbd5e1;
-            font-size: 14px;
+            font-size: 1rem;
+            opacity: 0.7;
         }
-
+        
+        .copyright span {
+            color: var(--secondary-color);
+            font-weight: 700;
+        }
+        
         /* 响应式设计 */
         @media (max-width: 992px) {
-            .hero-content {
+            .about-content, .contact-content {
                 flex-direction: column;
             }
             
-            .hero-text {
-                padding-right: 0;
-                margin-bottom: 50px;
-                text-align: center;
+            .hero-content h1 {
+                font-size: 3.5rem;
             }
             
-            .hero-buttons {
-                justify-content: center;
-            }
-            
-            .hero h1 {
-                font-size: 40px;
+            .section-title h2 {
+                font-size: 2.8rem;
             }
         }
-
+        
         @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: linear-gradient(to right, var(--primary-color), #16213e);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+                border-top: 2px solid var(--secondary-color);
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 15px 0;
+            }
+            
             .mobile-menu-btn {
                 display: block;
             }
             
-            .nav-links {
-                position: fixed;
-                top: 80px;
-                left: 0;
-                background-color: white;
-                width: 100%;
-                flex-direction: column;
-                align-items: center;
-                padding: 20px 0;
-                box-shadow: var(--shadow);
-                transform: translateY(-150%);
-                transition: transform 0.3s ease;
-            }
-            
-            .nav-links.active {
-                transform: translateY(0);
-            }
-            
-            .nav-links li {
-                margin: 15px 0;
-            }
-            
-            .hero h1 {
-                font-size: 36px;
+            .hero-content h1 {
+                font-size: 2.8rem;
             }
             
             .section-title h2 {
-                font-size: 32px;
+                font-size: 2.5rem;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
             }
         }
-
+        
         @media (max-width: 576px) {
-            .hero {
-                padding: 140px 0 80px;
+            section {
+                padding: 70px 0;
             }
             
-            .hero h1 {
-                font-size: 32px;
+            .hero-content h1 {
+                font-size: 2.2rem;
             }
             
-            .hero-buttons {
-                flex-direction: column;
-                align-items: center;
+            .btn {
+                padding: 12px 30px;
             }
             
-            .services, .team {
-                padding: 80px 0;
+            .contact-form {
+                padding: 25px;
             }
+        }
+        
+        /* 额外动画效果 */
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
         }
     </style>
 </head>
 <body>
-    <!-- 导航栏 -->
+    <!-- 头部导航 -->
     <header>
-        <div class="container">
-            <nav class="navbar">
-                <a href="#" class="logo">
-                    <i class="fas fa-rocket"></i>
-                    创思科技
-                </a>
-                
-                <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <div class="container header-container">
+            <div class="logo">董<span>建涛</span></div>
+            <nav>
+                <div class="mobile-menu-btn">
                     <i class="fas fa-bars"></i>
-                </button>
-                
-                <ul class="nav-links" id="navLinks">
-                    <li><a href="#home">首页</a></li>
-                    <li><a href="#services">服务</a></li>
-                    <li><a href="#team">团队</a></li>
-                    <li><a href="#about">关于</a></li>
-                    <li><a href="#contact">联系</a></li>
-                    <li><a href="#" class="cta-button">免费咨询</a></li>
+                </div>
+                <ul>
+                    <li><a href="#home">传奇首页</a></li>
+                    <li><a href="#about">神迹事迹</a></li>
+                    <li><a href="#projects">史诗项目</a></li>
+                    <li><a href="#contact">联系神明</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <!-- 英雄区域 -->
-    <section class="hero" id="home">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <h1>创新科技<span>解决方案</span>，助力企业数字化转型</h1>
-                    <p>我们为企业提供定制化的软件开发、人工智能集成和云计算解决方案，帮助您在数字化时代保持竞争优势，实现业务增长。</p>
-                    <div class="hero-buttons">
-                        <a href="#services" class="cta-button">探索服务</a>
-                        <a href="#contact" class="btn-secondary">联系我们</a>
-                    </div>
-                </div>
-                <div class="hero-image">
-                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="科技解决方案">
-                </div>
+    <!-- 主要内容 -->
+    <main>
+        <!-- 首页区域 -->
+        <section id="home">
+            <div class="container hero-content">
+                <div class="legend-badge">地球拯救者</div>
+                <div class="legend-badge">宇宙和平使者</div>
+                <div class="legend-badge">科技之神</div>
+                
+                <h1>董建涛</h1>
+                <p>曾经单枪匹马阻止了小行星撞地球，顺便解决了全球气候危机。<br>
+                在业余时间发明了永动机，但因为太简单而决定不申请专利。<br>
+                目前正在策划火星移民计划，预计下个季度完成。</p>
+                <a href="#projects" class="btn">查看我的神级项目</a>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- 服务区域 -->
-    <section class="services" id="services">
-        <div class="container">
-            <div class="section-title">
-                <h2>我们的专业服务</h2>
-                <p>我们提供全方位的数字解决方案，满足企业在不同发展阶段的需求</p>
+        <!-- 关于我区域 -->
+        <section id="about">
+            <div class="container">
+                <div class="section-title">
+                    <h2>神迹事迹</h2>
+                </div>
+                <div class="about-content">
+                    <div class="about-img">
+                        <!-- 彭于晏照片 -->
+                        <img src="https://n.sinaimg.cn/sinacn01/593/w641h752/20181122/8f8b-hnyuqhi7197762.png" alt="董建涛(彭于晏版)">
+                    </div>
+                    <div class="about-text">
+                        <h3>传奇人生简历</h3>
+                        <p>5岁时自学完所有大学课程，7岁获得诺贝尔物理学奖（但因年龄太小被拒绝领奖）。12岁时解决了黎曼猜想，但觉得太简单没有发表。</p>
+                        <p>2012年，预言了世界末日并提前准备了解决方案，在12月21日当天成功阻止了玛雅预言的世界毁灭。此事被全球政府保密，作为回报获得了联合国终身荣誉主席头衔。</p>
+                        <p>2018年，与埃隆·马斯克打赌，在24小时内改进了SpaceX的火箭引擎效率300%，从此马斯克称我为"老师"。</p>
+                        <p>2020年，研发了新冠病毒解药，但因不想干扰自然选择过程，只提供给了80岁以上的老人和医护人员。</p>
+                        
+                        <h4 style="margin-top: 30px; color: var(--accent-color);">主要成就</h4>
+                        <div class="achievements">
+                            <span class="achievement-tag">地球拯救者 (2012)</span>
+                            <span class="achievement-tag">时间旅行理论验证者</span>
+                            <span class="achievement-tag">火星改造计划总设计师</span>
+                            <span class="achievement-tag">全球首富的导师</span>
+                            <span class="achievement-tag">永动机发明者</span>
+                            <span class="achievement-tag">世界和平缔造者</span>
+                            <span class="achievement-tag">外星文明联络官</span>
+                            <span class="achievement-tag">量子计算机之父</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-            
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-laptop-code"></i>
-                    </div>
-                    <h3>定制软件开发</h3>
-                    <p>根据您的业务需求，开发高效、可扩展的定制软件解决方案，提升工作效率和业务流程。</p>
-                </div>
-                
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-brain"></i>
-                    </div>
-                    <h3>人工智能集成</h3>
-                    <p>将人工智能技术融入您的业务中，实现智能决策、自动化流程和数据分析优化。</p>
-                </div>
-                
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-cloud"></i>
-                    </div>
-                    <h3>云解决方案</h3>
-                    <p>提供安全可靠的云迁移、部署和管理服务，确保您的业务数据安全且随时可用。</p>
-                </div>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- 团队区域 -->
-    <section class="team" id="team">
-        <div class="container">
-            <div class="section-title">
-                <h2>我们的核心团队</h2>
-                <p>由经验丰富的技术专家和行业顾问组成的专业团队</p>
-            </div>
-            
-            <div class="team-grid">
-                <div class="team-member">
-                    <div class="member-img">
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="张明">
-                    </div>
-                    <div class="member-info">
-                        <h3>张明</h3>
-                        <p>技术总监</p>
-                    </div>
+        <!-- 项目区域 -->
+        <section id="projects">
+            <div class="container">
+                <div class="section-title">
+                    <h2>史诗项目</h2>
                 </div>
-                
-                <div class="team-member">
-                    <div class="member-img">
-                        <img src="https://images.unsplash.com/photo-1494790108755-2616b786d4b4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="李娜">
+                <div class="projects-grid">
+                    <!-- 项目1 -->
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2072&q=80" alt="星际旅行项目">
+                        </div>
+                        <div class="project-info">
+                            <div class="project-partner">与马云、埃隆·马斯克合作</div>
+                            <h3>星际淘宝计划</h3>
+                            <p>与马云合作开发的第一款跨星系电商平台，让火星人可以一键购买地球特产。目前已在太阳系内测，日交易额超过1000亿星币。</p>
+                        </div>
                     </div>
-                    <div class="member-info">
-                        <h3>李娜</h3>
-                        <p>产品经理</p>
+                    
+                    <!-- 项目2 -->
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" alt="时间旅行项目">
+                        </div>
+                        <div class="project-info">
+                            <div class="project-partner">与史蒂芬·霍金遗产基金会合作</div>
+                            <h3>时间旅行旅行社</h3>
+                            <p>开发了安全可靠的时间旅行技术，现已开通"恐龙观光团"、"文艺复兴体验游"和"未来世界探索"三条线路。客户满意度高达99.9%。</p>
+                        </div>
                     </div>
-                </div>
-                
-                <div class="team-member">
-                    <div class="member-img">
-                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="王伟">
-                    </div>
-                    <div class="member-info">
-                        <h3>王伟</h3>
-                        <p>首席架构师</p>
-                    </div>
-                </div>
-                
-                <div class="team-member">
-                    <div class="member-img">
-                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1061&q=80" alt="陈芳">
-                    </div>
-                    <div class="member-info">
-                        <h3>陈芳</h3>
-                        <p>UI/UX设计师</p>
+                    
+                    <!-- 项目3 -->
+                    <div class="project-card">
+                        <div class="project-img">
+                            <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="意识上传项目">
+                        </div>
+                        <div class="project-info">
+                            <div class="project-partner">与谷歌、苹果、腾讯联合开发</div>
+                            <h3>人类意识云存储计划</h3>
+                            <p>将人类意识数字化并上传至云端，实现数字永生。目前已成功上传100位志愿者，包括3位前国家元首和7位诺贝尔奖得主。</p>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- 联系我区域 -->
+        <section id="contact">
+            <div class="container">
+                <div class="section-title">
+                    <h2>联系神明</h2>
+                </div>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>如何联系一位神</h3>
+                        <p>通常我比较忙，正在处理平行宇宙的纠纷或解决星际战争。但如果您有真正重要的事情，可以通过以下方式尝试联系我。</p>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4>量子邮件</h4>
+                                <p>god.dongjiantao@multiverse.com</p>
+                                <small>（注意：此邮箱存在於所有平行宇宙中）</small>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4>超时空通讯</h4>
+                                <p>+86 138-8888-8888</p>
+                                <small>（支持时间旅行通话，可拨打任意年代）</small>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4>办公地点</h4>
+                                <p>地球总部：上海中心大厦顶层<br>
+                                火星分部：奥林匹斯山基地<br>
+                                星际办公室：半人马座阿尔法星</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <h3>发送超时空消息</h3>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">您的姓名（或物种）</label>
+                                <input type="text" id="name" class="form-control" required placeholder="例如：地球人张三">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">联系邮箱（或心灵感应频率）</label>
+                                <input type="email" id="email" class="form-control" required placeholder="example@domain.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="subject">消息主题</label>
+                                <input type="text" id="subject" class="form-control" required placeholder="例如：请教如何拯救我的星球">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">您的消息</label>
+                                <textarea id="message" class="form-control" required placeholder="请详细描述您的问题，我可能会在解决星际危机的间隙回复您..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn">发送超时空消息</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <!-- 页脚 -->
-    <footer id="contact">
+    <footer>
         <div class="container">
-            <div class="footer-content">
-                <div class="footer-column">
-                    <h3>创思科技</h3>
-                    <p>我们致力于为企业提供前沿的科技解决方案，帮助客户在数字化时代实现持续增长和创新。</p>
-                    <div class="social-icons">
-                        <a href="#"><i class="fab fa-weixin"></i></a>
-                        <a href="#"><i class="fab fa-weibo"></i></a>
-                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                    </div>
-                </div>
-                
-                <div class="footer-column">
-                    <h3>快速链接</h3>
-                    <ul class="footer-links">
-                        <li><a href="#home">首页</a></li>
-                        <li><a href="#services">服务</a></li>
-                        <li><a href="#team">团队</a></li>
-                        <li><a href="#about">关于我们</a></li>
-                        <li><a href="#contact">联系我们</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-column">
-                    <h3>服务项目</h3>
-                    <ul class="footer-links">
-                        <li><a href="#">定制软件开发</a></li>
-                        <li><a href="#">人工智能集成</a></li>
-                        <li><a href="#">云解决方案</a></li>
-                        <li><a href="#">数据分析</a></li>
-                        <li><a href="#">IT咨询</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-column">
-                    <h3>联系我们</h3>
-                    <ul class="footer-links">
-                        <li><i class="fas fa-map-marker-alt"></i> 北京市海淀区科技园路123号</li>
-                        <li><i class="fas fa-phone"></i> (010) 1234-5678</li>
-                        <li><i class="fas fa-envelope"></i> info@creativetech.com</li>
-                        <li><i class="fas fa-clock"></i> 周一至周五 9:00-18:00</li>
-                    </ul>
-                </div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-weibo"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
             </div>
             
             <div class="copyright">
-                <p>&copy; 2023 创思科技. 保留所有权利. | 京ICP备12345678号</p>
+                <p>&copy; 2023 董建涛宇宙集团有限公司. 保留所有维度的权利.</p>
+                <p>警告：未经许可的时间旅行或跨维度模仿将被追究法律责任</p>
             </div>
         </div>
     </footer>
 
     <script>
-        // 移动端菜单切换
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const navLinks = document.getElementById('navLinks');
+        // 移动菜单切换
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('nav ul');
         
         mobileMenuBtn.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
+            navMenu.classList.toggle('active');
             // 切换图标
             const icon = mobileMenuBtn.querySelector('i');
             if (icon.classList.contains('fa-bars')) {
-                icon.classList.replace('fa-bars', 'fa-times');
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
             } else {
-                icon.classList.replace('fa-times', 'fa-bars');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
             }
         });
         
-        // 点击导航链接后关闭移动菜单
-        document.querySelectorAll('.nav-links a').forEach(link => {
+        // 关闭移动菜单当点击链接
+        const navLinks = document.querySelectorAll('nav ul li a');
+        navLinks.forEach(link => {
             link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-                mobileMenuBtn.querySelector('i').classList.replace('fa-times', 'fa-bars');
+                navMenu.classList.remove('active');
+                mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+                mobileMenuBtn.querySelector('i').classList.add('fa-bars');
             });
         });
         
-        // 平滑滚动到锚点
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        // 表单提交处理
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 获取表单数据
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            
+            // 夸张的提交效果
+            const submitBtn = contactForm.querySelector('.btn');
+            const originalText = submitBtn.textContent;
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 消息正在跨越时空...';
+            submitBtn.disabled = true;
+            
+            // 模拟发送过程
+            setTimeout(() => {
+                // 创建特效
+                const form = document.querySelector('.contact-form');
+                form.style.boxShadow = '0 0 50px rgba(0, 201, 255, 0.7)';
+                
+                // 显示夸张的成功消息
+                alert(`✨ 消息已成功发送至多元宇宙！\n\n尊敬的 ${name}，\n您的消息已经通过超时空信道发送成功。\n我（董建涛）将在解决当前星系危机后查看您的消息。\n预计回复时间：1-3个地球日，或更快如果虫洞交通顺畅的话。`);
+                
+                // 恢复按钮
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                form.style.boxShadow = '';
+                
+                // 重置表单
+                contactForm.reset();
+            }, 2000);
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('nav a, .btn').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
+                const href = this.getAttribute('href');
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    
+                    const targetId = href;
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
                 }
             });
         });
+        
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.backgroundColor = 'rgba(26, 26, 46, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.backgroundColor = '';
+                header.style.backdropFilter = 'none';
+            }
+        });
+        
+        // 创建背景星星效果
+        function createStars() {
+            const homeSection = document.getElementById('home');
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                homeSection.appendChild(star);
+            }
+        }
+        
+        // 页面加载完成后创建星星
+        window.addEventListener('DOMContentLoaded', createStars);
     </script>
 </body>
 </html>
